@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tourneysmith.com/privacy">
   <meta property="og:image" content="https://tourneysmith.com/og-image.png">
-  <meta name="theme-color" content="#1f8a4c">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
@@ -26,19 +26,13 @@
 </head>
 <body data-locale="en" data-page="privacy">
 <header class="site-header">
-  <a class="brand" data-local-link href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="43" height="21">TourneySmith</a>
-  <nav class="nav" aria-label="Primary navigation">
-    <a data-local-link href="/#features">Features</a>
-    <a data-local-link href="/privacy">Privacy</a>
-    <a data-local-link href="/terms">Terms</a>
-    <label class="language-picker"><span>Language</span><select data-language-select aria-label="Language"><option value="en" selected>English</option><option value="es">Español (Latinoamérica)</option><option value="es-ES">Español (España)</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option></select></label>
-  </nav>
+  <a class="brand" data-local-link href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="36" height="36"><span>Tourney<span class="brand-accent">Smith</span></span></a>
 </header>
 <main class="wrap">
   <article class="legal" data-document-version="2026-10-26">
     <h1>Privacy Policy for TourneySmith</h1>
     <p class="updated">Last updated: October 26, 2026. Document version: 2026-10-26.</p>
-    <section data-section="scope"><h2>1. Scope</h2><p>This policy covers the TourneySmith mobile app, product website, and invitation pages. TourneySmith is an online tournament service for padel, tennis, pickleball, badminton, squash, racquetball, and table tennis. An account and network connection are required; there is no guest or offline-only mode.</p><p>The product website does not use analytics or advertising cookies. It can store one language preference in your browser under <code>tourneysmith-language</code>. Cloudflare processes ordinary request information to deliver and protect the website.</p></section>
+    <section data-section="scope"><h2>1. Scope</h2><p>This policy covers the TourneySmith mobile app, product website, and invitation pages. TourneySmith is an online tournament service for padel, tennis, pickleball, badminton, squash, racquetball, and table tennis. An account and network connection are required; there is no guest or offline-only mode.</p><p>The product website does not use analytics or advertising cookies. A cookie called <code>tourneysmith-preferences</code> remembers your language choice for up to one year. Cloudflare processes ordinary request information to deliver and protect the website.</p></section>
 <section data-section="controller"><h2>2. Controller and contact</h2><p><strong>JAM Daily Tools LLC</strong> controls the personal information described here.</p><address>JAM Daily Tools LLC<br>18203 Rim Drive 101 #1120<br>San Antonio, TX 78257<br>United States</address><p>Privacy requests and questions: <a href="mailto:privacy@jamdailytools.com">privacy@jamdailytools.com</a>. App support: <a href="mailto:support@jamdailytools.com">support@jamdailytools.com</a>. For Canadian and Québec inquiries, the title of the person responsible is <strong>Privacy Officer</strong>, reachable at the privacy address above.</p></section>
 <section data-section="collection"><h2>3. Information we collect</h2><h3>Account and profile</h3><p>When you sign in with Google, Apple, or Microsoft, we receive the provider account identifier, email address, and name when the provider supplies one. Apple may provide a relay address when you use Hide My Email. Your sign-in email stays with your sign-in record, and only you see it in the app. We keep account creation and last sign-in times, the active-device record used to limit simultaneous sessions, accepted Terms version and time, privacy setup state, profile name, player code, optional favorite sport, privacy settings, and notification settings. Every account gets a six-character player code that other people use to add you. A profile name is required. We do not ask for a phone number or profile photo.</p><h3>Players, groups, and tournaments</h3><p>We store saved player and placeholder names, groups, reserved names, invitations, roles, memberships, and blocks. We do not store email addresses for the players you add. Tournament records include sport, format, settings, players and teams, schedules, venues, courts, matches, brackets, scores, standings, results, points, notes, statistics, and history. TourneySmith does not send email invitations.</p><h3>Device, service, and store information</h3><p>We process notification tokens, device type, app and operating-system versions, crash and error details, account identifiers in server logs, security and integrity signals, feature and rate-limit counts, Remote Config values, and product-usage events. Analytics events use an app-instance identifier and are designed not to contain names, email addresses, phone numbers, player names, or tournament names. AdMob may process an advertising identifier, IP-derived general location, device information, consent state, and ad interactions. If store purchases become available, Google Play or Apple provides product, transaction, subscription, and entitlement status, but not your complete card or bank details.</p><p>We do not intentionally request sensitive categories such as health, biometric, religious, political, or union information. Do not place that information in tournament names, notes, or other free-text fields.</p><h3>Moderation reports</h3><p>When you report a user or match note, we store the reason, your account identifier, the reported account identifier, a snapshot of the reported name or note, and, when the report comes from a tournament, the tournament’s identifier and name, its organizers’ account identifiers, and the match identifier. We also store the report date and review status. These report records are not visible to other app users.</p></section>
 <section data-section="purposes"><h2>4. Why we use information</h2><p>Our necessary purposes are to create and secure accounts; provide sync, tournaments, scoring, schedules, invitations, roles, profiles, blocks, and notifications; enforce limits; provide support; prevent fraud and abuse; diagnose failures; and meet legal duties. These uses are necessary to perform our agreement, protect the service, or satisfy legal obligations.</p><p>We also use limited analytics to understand reliability and feature use. We rely on legitimate interests where permitted and consent where local law requires it. Personalized advertising is optional where consent is required. You can refuse or withdraw that consent through the app’s ad privacy choices without losing the core tournament service.</p><p>Authorized administrators use moderation reports to review reported content or conduct, address abuse, enforce the Terms, and identify repeated reports.</p></section>
@@ -69,6 +63,9 @@
     <a data-local-link href="/delete-account">Delete account</a>
     <a href="mailto:support@jamdailytools.com">Support</a>
   </nav>
+  <div class="site-preferences">
+    <label class="preference-picker"><span>Language</span><select data-language-select aria-label="Language"><option value="en" selected>English</option><option value="es">Español (Latinoamérica)</option><option value="es-ES">Español (España)</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option></select></label>
+  </div>
 </footer>
 </body>
 </html>

@@ -58,12 +58,18 @@ test("landing metadata is translated", async () => {
   }
 });
 
-test("navigation and footer links stay in the selected locale", async () => {
+test("the header links home and footer navigation stays in the selected locale", async () => {
   for (const [locale, config] of Object.entries(locales)) {
     const expectedPrefix = `/${config.prefix}`;
     for (const page of pages) {
       const html = await readFile(fileFor(locale, page), "utf8");
       const links = [...html.matchAll(/data-local-link href="([^\"]+)"/g)].map((match) => match[1]);
+      const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+      const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+      assert.ok(header && footer, `${locale}/${page}`);
+      assert.deepEqual([...header.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [expectedPrefix]);
+      assert.ok(footer.includes(`href="${expectedPrefix}privacy"`));
+      assert.ok(footer.includes(`href="${expectedPrefix}terms"`));
       assert.ok(links.length >= 4, `${locale}/${page} has too few local links`);
       for (const link of links) assert.ok(link.startsWith(expectedPrefix), `${locale}: ${link}`);
     }
@@ -129,7 +135,7 @@ test("localized invite routing preserves tokens, queries, and fragments", async 
   const siteJs = await read("site.js");
   const sandbox = {window: {}, URL};
   runInNewContext(siteJs, sandbox);
-  const {localizedPageUrl} = sandbox.window.TourneySite;
+  const {inviteToken, localizedPageUrl} = sandbox.window.TourneySite;
   assert.equal(
     localizedPageUrl("https://tourneysmith.com/invite/A_b-9?utm_source=club&invite=A_b-9#open", "es-ES"),
     "/es-ES/invite/A_b-9?utm_source=club&invite=A_b-9#open",
@@ -138,6 +144,8 @@ test("localized invite routing preserves tokens, queries, and fragments", async 
     localizedPageUrl("https://tourneysmith.com/?invite=token-7&campaign=fall", "pt-BR"),
     "/pt/?invite=token-7&campaign=fall",
   );
+  assert.equal(localizedPageUrl("https://tourneysmith.com/es//other.example", "en"), "/other.example");
+  assert.equal(inviteToken("https://tourneysmith.com/invite/%E0%A4"), null);
   const redirects = await read("_redirects");
   for (const prefix of ["", "es/", "es-ES/", "pt/", "fr/", "it/"]) {
     assert.match(redirects, new RegExp(`^/${prefix}invite/\\*\\s+/${prefix}\\s+200$`, "m"));
@@ -257,4 +265,18 @@ test("local links resolve and maintenance documentation matches the locale struc
   assert.match(checklist, /Italian[\s\S]*Awaiting native review/);
   const assetsIgnore = await read(".assetsignore");
   for (const path of ["test", "tools", "docs"]) assert.match(assetsIgnore, new RegExp(`^${path}$`, "m"));
+});
+
+test("every landing includes release features in the main feature list", async () => {
+  for (const locale of Object.keys(locales)) {
+    const html = await readFile(fileFor(locale, "index.html"), "utf8");
+    assert.doesNotMatch(html, /roadmap-title/);
+    const features = html.match(/<section id="features"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(features, locale);
+    const cards = [...features.matchAll(/<article class="card"><h3>(.*?)<\/h3><p>(.*?)<\/p><\/article>/g)];
+    assert.match(cards[0][2], /Americano/);
+    assert.match(cards[0][2], /Mexicano/);
+    assert.match(features, /browser|navegador|navigateur/i);
+    assert.doesNotMatch(features, /undo a completed round|deshaz el cierre de una ronda|revenez sur la clôture d’un tour|annulla la chiusura di un turno|desfaça o encerramento de uma rodada/i);
+  }
 });

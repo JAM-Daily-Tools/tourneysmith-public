@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tourneysmith.com/es-ES/">
   <meta property="og:image" content="https://tourneysmith.com/og-image.png">
-  <meta name="theme-color" content="#1f8a4c">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
@@ -26,13 +26,7 @@
 </head>
 <body data-locale="es-ES" data-page="marketing">
 <header class="site-header">
-  <a class="brand" data-local-link href="/es-ES/"><img class="brand-mark" src="/brand-mark.png" alt="" width="43" height="21">TourneySmith</a>
-  <nav class="nav" aria-label="Navegación principal">
-    <a data-local-link href="/es-ES/#features">Funciones</a>
-    <a data-local-link href="/es-ES/privacy">Privacidad</a>
-    <a data-local-link href="/es-ES/terms">Términos</a>
-    <label class="language-picker"><span>Idioma</span><select data-language-select aria-label="Idioma"><option value="en">English</option><option value="es">Español (Latinoamérica)</option><option value="es-ES" selected>Español (España)</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option></select></label>
-  </nav>
+  <a class="brand" data-local-link href="/es-ES/"><img class="brand-mark" src="/brand-mark.png" alt="" width="36" height="36"><span>Tourney<span class="brand-accent">Smith</span></span></a>
 </header>
 <main class="wrap">
   <section id="invite" class="invite-panel hidden" aria-live="polite">
@@ -40,29 +34,34 @@
     <p>Abre esta invitación en la aplicación para ver el torneo y responder.</p>
     <button id="open-app" class="btn-primary" type="button">Abrir en la aplicación</button>
     <div class="invite-fallback"><p>¿Aún no usas TourneySmith? Instala la aplicación y vuelve a abrir esta invitación.</p><div class="stores">
-  <a class="store-badge" data-store="android" href="#" aria-disabled="true"><span class="label"><small>PRÓXIMAMENTE</small>Google Play</span></a>
-  <a class="store-badge" data-store="ios" href="#" aria-disabled="true"><span class="label"><small>PRÓXIMAMENTE</small>App Store</span></a>
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>App Store</span></span>
 </div></div>
   </section>
   <section id="landing">
     <div class="hero">
-      <p class="tagline">El arte de organizar torneos.</p>
-      <h1>Organiza todo el torneo<br>desde un solo lugar.</h1>
-      <p class="lede">Elige el formato, agrega jugadores, programa pistas, registra marcadores y comparte resultados a medida que avanza el torneo.</p>
-      <div class="stores">
-  <a class="store-badge" data-store="android" href="#" aria-disabled="true"><span class="label"><small>PRÓXIMAMENTE</small>Google Play</span></a>
-  <a class="store-badge" data-store="ios" href="#" aria-disabled="true"><span class="label"><small>PRÓXIMAMENTE</small>App Store</span></a>
+      <div class="hero-copy">
+        <h1>Organiza todo el torneo desde un solo lugar.</h1>
+        <p class="lede">Elige el formato, agrega jugadores, programa pistas, registra marcadores y comparte resultados a medida que avanza el torneo.</p>
+        <div class="stores">
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>App Store</span></span>
 </div>
-      <div class="sports"><span>Pádel</span> · <span>Tenis</span> · <span>Pickleball</span> · <span>Bádminton</span> · <span>Squash</span> · <span>Racquetball</span> · <span>Tenis de mesa</span></div>
+      </div>
+      <img class="hero-mark" src="/tourneysmith-logo.svg" alt="" width="248" height="248">
     </div>
+    <ul class="sports"><li>Pádel</li><li>Tenis</li><li>Pickleball</li><li>Bádminton</li><li>Squash</li><li>Racquetball</li><li>Tenis de mesa</li></ul>
     <section id="features" class="feature-section" aria-labelledby="features-title">
       <div class="section-heading"><h2 id="features-title">Todo lo necesario desde la inscripción hasta el marcador final</h2><p>Configura el evento una vez y mantén a organizadores y jugadores dentro del mismo torneo.</p></div>
-      <div class="features"><article class="card"><h3>Elige el formato y la puntuación</h3><p>Organiza eliminación directa, eliminación doble, todos contra todos, escalera o Rey de la pista. Configura sets y juegos, desempates, diferencia de dos, límites de puntos, compañeros rotativos, cuadros de consolación y clasificación por puntos cuando el formato lo permita.</p></article>
+      <div class="features"><article class="card"><h3>Elige el formato y la puntuación</h3><p>Organiza eliminación directa, eliminación doble, todos contra todos, escalera, Rey de la pista, Americano o Mexicano. Configura sets y juegos, desempates, diferencia de dos, límites de puntos, compañeros rotativos, cuadros de consolación y clasificación por puntos cuando el formato lo permita.</p></article>
 <article class="card"><h3>Vuelve a usar a tus jugadores</h3><p>Reutiliza jugadores guardados, añade jugadores provisionales, organiza grupos y selecciona hasta cuatro grupos al crear un torneo. TourneySmith admite individuales y dobles cuando cada deporte lo permite.</p></article>
 <article class="card"><h3>Comparte un torneo en vivo</h3><p>Invita a jugadores y añade coorganizadores. Los torneos compartidos reúnen cuadros en vivo, clasificación, resultados y registro de marcadores para que todos sigan el mismo evento.</p></article>
-<article class="card"><h3>Planifica la jornada</h3><p>Programa el torneo, define sedes y pistas, y controla las notificaciones. Cada persona puede recibir todas las notificaciones, solo las importantes o silenciar un torneo.</p></article>
+<article class="card"><h3>Planifica la jornada</h3><p>Programa el torneo, define sedes y pistas, y controla las notificaciones. Cada persona puede recibir todas las notificaciones, solo las importantes o silenciar un torneo. Consulta tus próximos partidos y dónde se juegan desde Inicio.</p></article>
 <article class="card"><h3>Conserva el historial deportivo</h3><p>Los perfiles reúnen estadísticas por deporte, victorias, derrotas, porcentaje de victorias e historial de torneos sin modificar los resultados de eventos terminados.</p></article>
-<article class="card"><h3>Cambia de dispositivo</h3><p>Inicia sesión en Android o iOS y la sincronización en la nube mantiene disponibles tus torneos. Puedes ocultar estadísticas, elegir quién te agrega, bloquear usuarios y eliminar tu cuenta.</p></article></div>
+<article class="card"><h3>Cambia de dispositivo</h3><p>Inicia sesión en Android o iOS y la sincronización en la nube mantiene disponibles tus torneos. Puedes ocultar estadísticas, elegir quién te agrega, bloquear usuarios y eliminar tu cuenta.</p></article>
+<article class="card"><h3>Retiradas e incomparecencias</h3><p>Registra una retirada durante un partido o una victoria por incomparecencia. Retira a un jugador o equipo de las próximas rondas y conserva los resultados ya disputados.</p></article>
+<article class="card"><h3>Más controles para organizar el torneo</h3><p>Consulta la clasificación desde la pantalla de juego, excluye jugadores al seleccionar un grupo, edita la lista antes de empezar y confirma antes de terminar el torneo. Comparte tu código de jugador con un enlace.</p></article>
+<article class="card"><h3>Sigue el torneo desde el navegador</h3><p>Comparte un enlace para que el público siga los marcadores, la clasificación y los cuadros desde el navegador.</p></article></div>
     </section>
   </section>
 </main>
@@ -75,6 +74,9 @@
     <a data-local-link href="/es-ES/delete-account">Eliminar cuenta</a>
     <a href="mailto:support@jamdailytools.com">Soporte</a>
   </nav>
+  <div class="site-preferences">
+    <label class="preference-picker"><span>Idioma</span><select data-language-select aria-label="Idioma"><option value="en">English</option><option value="es">Español (Latinoamérica)</option><option value="es-ES" selected>Español (España)</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option></select></label>
+  </div>
 </footer>
 </body>
 </html>
