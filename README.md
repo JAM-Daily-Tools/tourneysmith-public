@@ -18,6 +18,10 @@ Static Assets serves the repository root with no production build step.
 Every page has a visible language selector, localized canonical metadata, and
 reciprocal `hreflang` links. Only landing and invitation views may use a saved
 or browser language automatically. Legal pages never redirect by language.
+The footer offers a language selector. The site follows the device’s light
+or dark appearance. The first-party `tourneysmith-preferences` cookie
+remembers the language for up to one year. Until a language is chosen, the site honors the earlier browser
+storage preference when present.
 
 ## Source and generated files
 
@@ -65,16 +69,17 @@ as a legal-compliance certification.
 The repository rules prohibit the assistant from running tests. The owner runs:
 
 ```bash
-node --test test/landing-copy.test.mjs
+node --test test/*.test.mjs
 ```
 
-Expected result: 17 passing tests.
+Expected result: 19 passing tests.
 
 ## Deployment notes
 
 `wrangler.jsonc` serves the repository root. A push to the connected deployment
 branch can deploy automatically, so review generated HTML and owner-run test
-results before pushing. `tourneysmith.com` must be attached as the Worker custom
+results before pushing. Publish the feature copy alongside the app and spectator
+viewer release. `tourneysmith.com` must be attached as the Worker custom
 domain when launch configuration is ready.
 
 The Cloudflare origin and Apple's association CDN served the exact AASA file on
@@ -86,3 +91,43 @@ enabled for the Apple Bundle ID and present in the distribution signature. With
 the first TestFlight build installed, tap an HTTPS invite from Notes or Messages
 on a real iPhone. A borrowed compatible iPhone is sufficient; TestFlight does not
 require registering its UDID.
+
+## Cloudflare launch checks
+
+1. In Workers & Pages, open `tourneysmith-public` and confirm that
+   `tourneysmith.com` is its custom domain. Check whether any clients use the
+   `workers.dev` hostname before disabling that hostname. Review public preview
+   URLs separately and keep test previews isolated from live invite traffic.
+2. In the `tourneysmith.com` zone, confirm HTTP DDoS protection and review WAF
+   Security Events. Keep zone-wide Bot Fight Mode and blanket browser challenges
+   off for launch. Link verification and native clients need plain HTTP
+   responses. Scope abuse rules to the exact hostname and endpoint, based on
+   observed traffic. Set uptime alerts for the homepage and both app-link
+   association files. Check HTTP 200 and JSON content type for the association
+   files so a challenge page triggers an alert.
+3. Review Cache Rules. Bypass cache for `/invite/*`, localized invite paths,
+   and requests with an `invite` query parameter. Preserve revalidation for HTML
+   and association files. Let Cloudflare serve static assets at the edge.
+   Avoid Cache Everything for this hostname. The site’s Content Security
+   Policy also blocks Cloudflare Web Analytics injection. If browser
+   performance telemetry is enabled in the zone, scope it to public marketing
+   routes and keep all invite URLs out of collection before allowing it in CSP.
+4. With a staged deployment, check English and localized homepages, a throwaway
+   invite in both URL forms, and a real invite on each mobile platform. Fetch
+   `/.well-known/assetlinks.json`, `/.well-known/apple-app-site-association`,
+   and `/app-ads.txt` without cookies. Expect HTTP 200 and no challenge.
+   Confirm CSP and referrer headers on landing and invite responses. Verify
+   `/wrangler.jsonc` returns 404. Run a mobile Lighthouse profile and compare
+   it to the current site before deploying.
+5. Before enabling the spectator viewer, follow WV-03 and WV-06 in the app
+   repository. Limit redemption attempts and refreshes on the viewer routes,
+   cap work that can reach Firebase, and skip cached data when authorization
+   expires. Verify sharing revocation and that a large venue behind one IP can
+   still watch. Monitor viewer 429/5xx responses and Firebase reads and cost.
+   Configure a way to switch off public viewing independently of native scoring.
+
+Cloudflare references:
+[Workers static-asset headers](https://developers.cloudflare.com/workers/static-assets/headers/),
+[WAF and DDoS interoperability](https://developers.cloudflare.com/waf/feature-interoperability/),
+[Bot Fight Mode limitations](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/),
+and [rate-limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/).

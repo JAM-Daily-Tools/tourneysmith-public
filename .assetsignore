@@ -5,3 +5,5 @@ make-web-icons.py
 test
 tools
 docs
+wrangler.jsonc
+.DS_Store

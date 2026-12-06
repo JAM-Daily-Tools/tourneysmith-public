@@ -21,9 +21,9 @@ function routeFor(localeKey, page) {
   return `https://tourneysmith.com/${locale.prefix}${leaf}`;
 }
 
-function localHref(locale, page, hash = "") {
+function localHref(locale, page) {
   const leaf = page === "landing" ? "" : page === "deletion" ? "delete-account" : page;
-  return `/${locale.prefix}${leaf}${hash}`;
+  return `/${locale.prefix}${leaf}`;
 }
 
 function head(localeKey, page, title, description) {
@@ -46,7 +46,7 @@ ${alternates}
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="https://tourneysmith.com/og-image.png">
-  <meta name="theme-color" content="#1f8a4c">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
@@ -63,19 +63,13 @@ function languageSelector(locale) {
     ["fr", "Français"],
     ["it", "Italiano"],
   ].map(([value, label]) => `<option value="${value}"${value === locale.lang ? " selected" : ""}>${label}</option>`).join("");
-  return `<label class="language-picker"><span>${locale.labels.language}</span><select data-language-select aria-label="${locale.labels.language}">${options}</select></label>`;
+  return `<label class="preference-picker"><span>${locale.labels.language}</span><select data-language-select aria-label="${locale.labels.language}">${options}</select></label>`;
 }
 
-function header(localeKey, page) {
+function header(localeKey) {
   const locale = locales[localeKey];
   return `<header class="site-header">
-  <a class="brand" data-local-link href="${localHref(locale, "landing")}"><img class="brand-mark" src="/brand-mark.png" alt="" width="43" height="21">TourneySmith</a>
-  <nav class="nav" aria-label="${locale.labels.primaryNavigation}">
-    <a data-local-link href="${localHref(locale, "landing", "#features")}">${locale.labels.features}</a>
-    <a data-local-link href="${localHref(locale, "privacy")}">${locale.labels.privacy}</a>
-    <a data-local-link href="${localHref(locale, "terms")}">${locale.labels.terms}</a>
-    ${languageSelector(locale)}
-  </nav>
+  <a class="brand" data-local-link href="${localHref(locale, "landing")}"><img class="brand-mark" src="/brand-mark.png" alt="" width="36" height="36"><span>Tourney<span class="brand-accent">Smith</span></span></a>
 </header>`;
 }
 
@@ -90,22 +84,28 @@ function footer(localeKey) {
     <a data-local-link href="${localHref(locale, "deletion")}">${locale.labels.deletion}</a>
     <a href="mailto:support@jamdailytools.com">${locale.labels.support}</a>
   </nav>
+  <div class="site-preferences">
+    ${languageSelector(locale)}
+  </div>
 </footer>`;
 }
 
 function storeBadges(locale) {
   return `<div class="stores">
-  <a class="store-badge" data-store="android" href="#" aria-disabled="true"><span class="label"><small>${locale.landing.comingSoon}</small>Google Play</span></a>
-  <a class="store-badge" data-store="ios" href="#" aria-disabled="true"><span class="label"><small>${locale.landing.comingSoon}</small>App Store</span></a>
+  <span class="store-badge"><span class="label"><small>${locale.landing.comingSoon}</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>${locale.landing.comingSoon}</small>App Store</span></span>
 </div>`;
+}
+
+function featureCards(cards) {
+  return cards.map((card) => `<article class="card"><h3>${card.title}</h3><p>${card.body}</p></article>`).join("\n");
 }
 
 function landingPage(localeKey) {
   const locale = locales[localeKey];
-  const cards = locale.landing.cards.map((card) => `<article class="card"><h3>${card.title}</h3><p>${card.body}</p></article>`).join("\n");
   return `${head(localeKey, "landing", locale.meta.landingTitle, locale.meta.landingDescription)}
 <body data-locale="${locale.lang}" data-page="marketing">
-${header(localeKey, "landing")}
+${header(localeKey)}
 <main class="wrap">
   <section id="invite" class="invite-panel hidden" aria-live="polite">
     <h1>${locale.invite.title}</h1>
@@ -115,15 +115,17 @@ ${header(localeKey, "landing")}
   </section>
   <section id="landing">
     <div class="hero">
-      <p class="tagline">${locale.labels.tagline}</p>
-      <h1>${locale.landing.heading}</h1>
-      <p class="lede">${locale.landing.lede}</p>
-      ${storeBadges(locale)}
-      <div class="sports">${locale.landing.sports.map((sport) => `<span>${sport}</span>`).join(" · ")}</div>
+      <div class="hero-copy">
+        <h1>${locale.landing.heading}</h1>
+        <p class="lede">${locale.landing.lede}</p>
+        ${storeBadges(locale)}
+      </div>
+      <img class="hero-mark" src="/tourneysmith-logo.svg" alt="" width="248" height="248">
     </div>
+    <ul class="sports">${locale.landing.sports.map((sport) => `<li>${sport}</li>`).join("")}</ul>
     <section id="features" class="feature-section" aria-labelledby="features-title">
       <div class="section-heading"><h2 id="features-title">${locale.landing.featuresTitle}</h2><p>${locale.landing.featuresIntro}</p></div>
-      <div class="features">${cards}</div>
+      <div class="features">${featureCards(locale.landing.cards)}</div>
     </section>
   </section>
 </main>
@@ -140,7 +142,7 @@ function legalPage(localeKey, page) {
   const sections = content.sections.map((section) => `<section data-section="${section.id}"><h2>${section.title}</h2>${section.body}</section>`).join("\n");
   return `${head(localeKey, page, content.metaTitle, content.metaDescription)}
 <body data-locale="${locale.lang}" data-page="${page === "deletion" ? "delete-account" : page}">
-${header(localeKey, page)}
+${header(localeKey)}
 <main class="wrap">
   <article class="legal" data-document-version="${version}">
     <h1>${content.title}</h1>
