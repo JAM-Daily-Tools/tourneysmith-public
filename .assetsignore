@@ -7,3 +7,5 @@ tools
 docs
 wrangler.jsonc
 .DS_Store
+AGENTS.md
+CLAUDE.md
