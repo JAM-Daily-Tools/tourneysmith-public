@@ -225,14 +225,17 @@ test("Android association covers the local release and every Play signing path",
   ]);
 });
 
-test("Apple association file verifies the production iOS app for invite paths only", async () => {
+test("Apple association file verifies the production iOS app for invite and player paths only", async () => {
   const association = JSON.parse(await read(".well-known/apple-app-site-association"));
   assert.deepEqual(association, {
     applinks: {
       apps: [],
       details: [{
         appID: "25ADYD99Q3.com.jamdailytools.tourneysmith",
-        components: [{"/": "/invite/*", comment: "Matches TourneySmith invitation URLs."}],
+        components: [
+          {"/": "/invite/*", comment: "Matches TourneySmith invitation URLs."},
+          {"/": "/player/*", comment: "Matches TourneySmith player links."},
+        ],
       }],
     },
   });

@@ -49,7 +49,7 @@ are known. Do not change `app-ads.txt`, `.well-known/assetlinks.json`, or
 `.well-known/apple-app-site-association` as part of localization. The Android
 association covers the local release certificate and every Play signing path.
 The Apple association identifies Team ID `25ADYD99Q3`, bundle ID
-`com.jamdailytools.tourneysmith`, and only `/invite/*` URLs.
+`com.jamdailytools.tourneysmith`, and only `/invite/*` and `/player/*` URLs.
 
 ## Legal boundary and launch decision
 
