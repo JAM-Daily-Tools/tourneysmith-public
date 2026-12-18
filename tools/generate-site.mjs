@@ -7,7 +7,10 @@ const pageFiles = {
   privacy: "privacy.html",
   terms: "terms.html",
   deletion: "delete-account.html",
+  player: "player.html",
 };
+// Personal links only: never listed for search engines.
+const sitemapPages = ["landing", "privacy", "terms", "deletion"];
 
 function pathFor(localeKey, page) {
   const locale = locales[localeKey];
@@ -31,6 +34,13 @@ function head(localeKey, page, title, description) {
   const alternates = localeOrder.map((key) =>
     `  <link rel="alternate" hreflang="${key}" href="${routeFor(key, page)}">`,
   ).join("\n");
+  // A player page is reached only through someone's personal link, so it is never indexed and
+  // names no canonical or alternates; its preview is the same for every code (RF-35).
+  const indexing = page === "player"
+    ? `  <meta name="robots" content="noindex, nofollow">`
+    : `  <link rel="canonical" href="${canonical}">
+${alternates}
+  <link rel="alternate" hreflang="x-default" href="${routeFor("en", page)}">`;
   return `<!DOCTYPE html>
 <html lang="${locales[localeKey].lang}">
 <head>
@@ -38,9 +48,7 @@ function head(localeKey, page, title, description) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${description}">
-  <link rel="canonical" href="${canonical}">
-${alternates}
-  <link rel="alternate" hreflang="x-default" href="${routeFor("en", page)}">
+${indexing}
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
@@ -135,6 +143,38 @@ ${footer(localeKey)}
 `;
 }
 
+/**
+ * The page a shared player link opens when the app doesn't (RF-35). It names no one: site.js
+ * reads the code from the address, shows it and offers Open in app, or says the link is broken.
+ * Without JavaScript it still explains the link and offers the downloads.
+ */
+function playerPage(localeKey) {
+  const locale = locales[localeKey];
+  const copy = locale.player;
+  return `${head(localeKey, "player", copy.metaTitle, copy.metaDescription)}
+<body data-locale="${locale.lang}" data-page="player">
+${header(localeKey)}
+<main class="wrap">
+  <section id="player" class="invite-panel" aria-live="polite">
+    <h1>${copy.title}</h1>
+    <p>${copy.body}</p>
+    <p class="player-code hidden" data-player-code-row>${copy.codeLabel} <span class="player-code-value" data-player-code></span></p>
+    <button id="open-app" class="btn-primary hidden" type="button">${copy.open}</button>
+    <p class="player-note hidden" data-player-note>${copy.note}</p>
+    <div class="invite-fallback"><p>${copy.fallback}</p>${storeBadges(locale)}</div>
+  </section>
+  <section id="player-invalid" class="invite-panel hidden" aria-live="polite">
+    <h1>${copy.invalidTitle}</h1>
+    <p>${copy.invalidBody}</p>
+    <div class="invite-fallback">${storeBadges(locale)}</div>
+  </section>
+</main>
+${footer(localeKey)}
+</body>
+</html>
+`;
+}
+
 function legalPage(localeKey, page) {
   const locale = locales[localeKey];
   const content = locale[page];
@@ -163,9 +203,10 @@ for (const localeKey of localeOrder) {
   await writeFile(new URL(pathFor(localeKey, "privacy"), root), legalPage(localeKey, "privacy"));
   await writeFile(new URL(pathFor(localeKey, "terms"), root), legalPage(localeKey, "terms"));
   await writeFile(new URL(pathFor(localeKey, "deletion"), root), legalPage(localeKey, "deletion"));
+  await writeFile(new URL(pathFor(localeKey, "player"), root), playerPage(localeKey));
 }
 
-const sitemapUrls = localeOrder.flatMap((localeKey) => Object.keys(pageFiles).map((page) => `  <url><loc>${routeFor(localeKey, page)}</loc></url>`));
+const sitemapUrls = localeOrder.flatMap((localeKey) => sitemapPages.map((page) => `  <url><loc>${routeFor(localeKey, page)}</loc></url>`));
 await writeFile(new URL("sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls.join("\n")}

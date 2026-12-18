@@ -114,13 +114,14 @@ test("legal translations share versions and section contracts", async () => {
   }
 });
 
-test("only marketing and invite surfaces can auto-select a language", async () => {
+test("only marketing, invite and player surfaces can auto-select a language", async () => {
   const siteJs = await read("site.js");
   const sandbox = {window: {}, URL};
   runInNewContext(siteJs, sandbox);
   const {shouldAutoLocalize} = sandbox.window.TourneySite;
   assert.equal(shouldAutoLocalize("marketing"), true);
   assert.equal(shouldAutoLocalize("invite"), true);
+  assert.equal(shouldAutoLocalize("player"), true);
   for (const page of ["privacy", "terms", "delete-account"]) assert.equal(shouldAutoLocalize(page), false);
   for (const locale of Object.keys(locales)) {
     for (const page of pages.filter((value) => value !== "index.html")) {
@@ -281,5 +282,150 @@ test("every landing includes release features in the main feature list", async (
     assert.match(cards[0][2], /Mexicano/);
     assert.match(features, /browser|navegador|navigateur/i);
     assert.doesNotMatch(features, /undo a completed round|deshaz el cierre de una ronda|revenez sur la clôture d’un tour|annulla la chiusura di un turno|desfaça o encerramento de uma rodada/i);
+  }
+});
+
+const playerTitles = {
+  en: "Add a player on TourneySmith",
+  es: "Agrega a un jugador en TourneySmith",
+  "es-ES": "Agrega a un jugador en TourneySmith",
+  "pt-BR": "Adicione um jogador no TourneySmith",
+  fr: "Ajoutez un joueur sur TourneySmith",
+  it: "Aggiungi un giocatore su TourneySmith",
+};
+
+function loadSite(siteJs) {
+  const sandbox = {window: {}, URL};
+  runInNewContext(siteJs, sandbox);
+  return sandbox.window.TourneySite;
+}
+
+test("each locale has a player page that is never indexed and names no one", async () => {
+  const sitemap = await read("sitemap.xml");
+  assert.doesNotMatch(sitemap, /player/);
+  for (const [locale, config] of Object.entries(locales)) {
+    const html = await readFile(fileFor(locale, "player.html"), "utf8");
+    const route = `https://tourneysmith.com/${config.prefix}player`;
+    assert.match(html, new RegExp(`<html lang="${config.lang}">`), locale);
+    assert.ok(html.includes(`<title>${playerTitles[locale]}</title>`), locale);
+    assert.ok(html.includes(`<meta property="og:title" content="${playerTitles[locale]}">`), locale);
+    assert.match(html, /<meta property="og:description" content="[^"]{60,}">/, locale);
+    assert.ok(html.includes(`<meta property="og:url" content="${route}">`), locale);
+    assert.ok(html.includes(`<meta property="og:image" content="https://tourneysmith.com/og-image.png">`), locale);
+    assert.ok(html.includes(`<meta name="robots" content="noindex, nofollow">`), locale);
+    assert.doesNotMatch(html, /rel="canonical"|hreflang=/, locale);
+    assert.ok(html.includes(`data-page="player"`), locale);
+    // The code arrives only in the address; the page never carries one.
+    const head = html.match(/<head>[\s\S]*?<\/head>/)[0];
+    assert.doesNotMatch(head, /[23456789BCDFGHJKLMNPQRSTVWXZ]{6}(?![a-z])/, locale);
+    assert.doesNotMatch(html.toLowerCase(), /\u2014|seamlessly|game-changing|revolutionary|elevate your/, locale);
+    if (locale !== "en") assert.ok(!html.includes(">Open in app<"), locale);
+    for (const id of ["player", "player-invalid", "open-app"]) assert.ok(html.includes(`id="${id}"`), `${locale}: ${id}`);
+  }
+});
+
+test("the player reader keeps the app's link rules and stays apart from invites", async () => {
+  const {playerCode, inviteToken, localizedPageUrl} = loadSite(await read("site.js"));
+  const valid = (code) => ({valid: true, code});
+  assert.deepEqual({...playerCode("https://tourneysmith.com/player/B7K2QX")}, valid("B7K2QX"));
+  assert.deepEqual({...playerCode("https://tourneysmith.com/player/b7k2qx?ref=sms#top")}, valid("B7K2QX"));
+  assert.deepEqual({...playerCode("https://tourneysmith.com/fr/player/B7K2QX")}, valid("B7K2QX"));
+  assert.deepEqual({...playerCode("https://tourneysmith.com/es-ES/player/B7K2QX?invite=token-1")}, valid("B7K2QX"));
+  for (const path of [
+    "/player", "/player/", "/player/B7K2Q", "/player/B7K2QXZ", "/player/B7K2QO", "/player/B7K%32QX",
+    "/player/B7K2QX%2Fextra", "/player/B7K2QX/extra", "/player//B7K2QX", "/player/%23B7K2QX", "/player/B7K%202QX",
+  ]) {
+    assert.deepEqual({...playerCode(`https://tourneysmith.com${path}`)}, {valid: false}, path);
+  }
+  for (const path of ["/", "/invite/B7K2QX", "/players/B7K2QX", "/privacy"]) {
+    assert.equal(playerCode(`https://tourneysmith.com${path}`), null, path);
+  }
+  assert.equal(inviteToken("https://tourneysmith.com/player/B7K2QX"), null);
+  assert.equal(inviteToken("https://tourneysmith.com/player/B7K2QX?invite=token-1"), "token-1");
+  assert.equal(
+    localizedPageUrl("https://tourneysmith.com/player/B7K2QX?ref=sms#top", "fr"),
+    "/fr/player/B7K2QX?ref=sms#top",
+  );
+  assert.equal(localizedPageUrl("https://tourneysmith.com/it/player/B7K2QX", "en"), "/player/B7K2QX");
+});
+
+test("player links rewrite to their page and get the invite protections", async () => {
+  const redirects = await read("_redirects");
+  for (const prefix of ["", "es/", "es-ES/", "pt/", "fr/", "it/"]) {
+    assert.match(redirects, new RegExp(`^/${prefix}player/\\*\\s+/${prefix}player\\s+200$`, "m"));
+  }
+  const headers = await read("_headers");
+  for (const path of ["/player", "/player/*", "/:locale/player", "/:locale/player/*"]) {
+    const escaped = path.replace(/[*]/g, "\\*");
+    assert.match(
+      headers,
+      new RegExp(`^${escaped}\\n  ! Cache-Control\\n  Cache-Control: no-store\\n  X-Robots-Tag: noindex, nofollow$`, "m"),
+      path,
+    );
+  }
+  assert.match(headers, /^\/\*\n  Referrer-Policy: no-referrer$/m);
+});
+
+function visitPlayerPage(siteJs, path) {
+  const nodes = {};
+  const node = (name) => nodes[name] ??= {
+    name,
+    textContent: "",
+    hiddenClass: name !== "player",
+    listeners: {},
+    classList: {
+      add() { nodes[name].hiddenClass = true; },
+      remove() { nodes[name].hiddenClass = false; },
+    },
+    addEventListener(type, listener) { this.listeners[type] = listener; },
+  };
+  node("player");
+  node("player-invalid").hiddenClass = true;
+  const navigations = [];
+  const document = {
+    body: {dataset: {locale: "en", page: "player"}},
+    cookie: "tourneysmith-preferences=language=en",
+    addEventListener(type, listener) { if (type === "DOMContentLoaded") this.ready = listener; },
+    querySelectorAll() { return []; },
+    querySelector(selector) {
+      if (selector === "[data-language-select]") return {addEventListener() {}};
+      return node(selector);
+    },
+    getElementById: (id) => node(id),
+  };
+  const location = {
+    href: `https://tourneysmith.com${path}`,
+    assign: (url) => navigations.push(url),
+    replace: (url) => navigations.push(url),
+  };
+  const window = {document, location, navigator: {languages: ["en"]}};
+  runInNewContext(siteJs, {window, URL, URLSearchParams});
+  document.ready();
+  return {nodes, navigations, location};
+}
+
+test("a player page shows the code and opens the app only when tapped", async () => {
+  const siteJs = await read("site.js");
+  const page = visitPlayerPage(siteJs, "/player/b7k2qx?ref=sms");
+  assert.equal(page.location.href, "https://tourneysmith.com/player/b7k2qx?ref=sms");
+  assert.deepEqual(page.navigations, []);
+  assert.equal(page.nodes["[data-player-code]"].textContent, "#B7K2QX");
+  assert.equal(page.nodes["[data-player-code-row]"].hiddenClass, false);
+  assert.equal(page.nodes["open-app"].hiddenClass, false);
+  assert.equal(page.nodes["player-invalid"].hiddenClass, true);
+
+  page.nodes["open-app"].listeners.click();
+  assert.equal(page.location.href, "tourneysmith://player/B7K2QX");
+});
+
+test("a broken player link says so and never offers to open the app", async () => {
+  const siteJs = await read("site.js");
+  for (const path of ["/player/B7K2Q", "/player/", "/player/B7K2QX/extra"]) {
+    const page = visitPlayerPage(siteJs, path);
+    assert.equal(page.nodes.player.hiddenClass, true, path);
+    assert.equal(page.nodes["player-invalid"].hiddenClass, false, path);
+    assert.equal(page.nodes["open-app"]?.hiddenClass ?? true, true, path);
+    assert.ok(!page.nodes["open-app"]?.listeners?.click, path);
+    assert.deepEqual(page.navigations, [], path);
   }
 });

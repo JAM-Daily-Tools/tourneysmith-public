@@ -8,16 +8,16 @@ Static Assets serves the repository root with no production build step.
 
 | Locale | Route prefix | Pages |
 |---|---|---|
-| `en` | `/` | landing, privacy, terms, delete-account |
-| `es` | `/es/` | landing, privacy, terms, delete-account |
-| `es-ES` | `/es-ES/` | landing, privacy, terms, delete-account |
-| `pt-BR` | `/pt/` | landing, privacy, terms, delete-account |
-| `fr` | `/fr/` | landing, privacy, terms, delete-account |
-| `it` | `/it/` | landing, privacy, terms, delete-account |
+| `en` | `/` | landing, privacy, terms, delete-account, player |
+| `es` | `/es/` | landing, privacy, terms, delete-account, player |
+| `es-ES` | `/es-ES/` | landing, privacy, terms, delete-account, player |
+| `pt-BR` | `/pt/` | landing, privacy, terms, delete-account, player |
+| `fr` | `/fr/` | landing, privacy, terms, delete-account, player |
+| `it` | `/it/` | landing, privacy, terms, delete-account, player |
 
-Every page has a visible language selector, localized canonical metadata, and
-reciprocal `hreflang` links. Only landing and invitation views may use a saved
-or browser language automatically. Legal pages never redirect by language.
+Every page has a visible language selector. Every page but the player page has
+localized canonical metadata and reciprocal `hreflang` links. Only landing,
+invitation and player views may use a saved or browser language automatically. Legal pages never redirect by language.
 The footer offers a language selector. The site follows the device’s light
 or dark appearance. The first-party `tourneysmith-preferences` cookie
 remembers the language for up to one year. Until a language is chosen, the site honors the earlier browser
@@ -25,7 +25,7 @@ storage preference when present.
 
 ## Source and generated files
 
-The deployed HTML is committed. `tools/generate-site.mjs` generates the 24 HTML
+The deployed HTML is committed. `tools/generate-site.mjs` generates the 30 HTML
 pages and `sitemap.xml` from the localized content modules. Run it only when
 editing site copy:
 
@@ -43,6 +43,18 @@ equivalents. `_redirects` rewrites path-based invitations to the matching
 locale landing without changing the visible path or query. `site.js` preserves
 the path token, query string, and fragment when the visitor changes language,
 then opens `tourneysmith://invite/<token>` on request.
+
+## Player links
+
+The app shares `https://tourneysmith.com/player/<code>`, a six-character player
+code, so others can add that person. When the app doesn't open it, `_redirects`
+rewrites `/player/*` and its localized equivalents to that locale's
+`player.html` without changing the visible path. `site.js` reads the code with
+the app's rules, shows it, and opens `tourneysmith://player/<code>` only when the
+visitor taps Open in app. A link without exactly one code says it can't be
+opened and offers no button. Player pages carry no code in their metadata,
+aren't indexed or listed in the sitemap, and are never stored by caches. The
+player reader is separate from invitations, and a player link never claims one.
 
 Store URLs remain placeholders. Set live store links only after the listings
 are known. Do not change `app-ads.txt`, `.well-known/assetlinks.json`, or
@@ -105,8 +117,8 @@ require registering its UDID.
    observed traffic. Set uptime alerts for the homepage and both app-link
    association files. Check HTTP 200 and JSON content type for the association
    files so a challenge page triggers an alert.
-3. Review Cache Rules. Bypass cache for `/invite/*`, localized invite paths,
-   and requests with an `invite` query parameter. Preserve revalidation for HTML
+3. Review Cache Rules. Bypass cache for `/invite/*`, `/player/*`, their
+   localized paths, and requests with an `invite` query parameter. Preserve revalidation for HTML
    and association files. Let Cloudflare serve static assets at the edge.
    Avoid Cache Everything for this hostname. The site’s Content Security
    Policy also blocks Cloudflare Web Analytics injection. If browser

@@ -55,3 +55,22 @@
   ! Cache-Control
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
+
+# Player links carry someone's player code in the path, so they get the invite protections:
+# never stored, never indexed, and no Referer (set for every page above).
+/player
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/player/*
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/:locale/player
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/:locale/player/*
+  ! Cache-Control
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow

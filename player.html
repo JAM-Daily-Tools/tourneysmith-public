@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a player on TourneySmith</title>
+  <meta name="description" content="Someone shared their TourneySmith player code. Open this link in the app to add them to your players.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Add a player on TourneySmith">
+  <meta property="og:description" content="Someone shared their TourneySmith player code. Open this link in the app to add them to your players.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tourneysmith.com/player">
+  <meta property="og:image" content="https://tourneysmith.com/og-image.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body data-locale="en" data-page="player">
+<header class="site-header">
+  <a class="brand" data-local-link href="/"><img class="brand-mark" src="/brand-mark.png" alt="" width="36" height="36"><span>Tourney<span class="brand-accent">Smith</span></span></a>
+</header>
+<main class="wrap">
+  <section id="player" class="invite-panel" aria-live="polite">
+    <h1>Add a player on TourneySmith</h1>
+    <p>Someone shared their player code so you can add them to your players.</p>
+    <p class="player-code hidden" data-player-code-row>Player code <span class="player-code-value" data-player-code></span></p>
+    <button id="open-app" class="btn-primary hidden" type="button">Open in app</button>
+    <p class="player-note hidden" data-player-note>The app opens Add Player with the code filled in. They’re added only when you tap Add.</p>
+    <div class="invite-fallback"><p>New to TourneySmith? Install the app, then open this link again. You can also type the code yourself: open Players, tap + and choose By code.</p><div class="stores">
+  <span class="store-badge"><span class="label"><small>COMING SOON</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>COMING SOON</small>App Store</span></span>
+</div></div>
+  </section>
+  <section id="player-invalid" class="invite-panel hidden" aria-live="polite">
+    <h1>Can’t open this link</h1>
+    <p>Its player code is missing or incomplete. Ask them to share it again.</p>
+    <div class="invite-fallback"><div class="stores">
+  <span class="store-badge"><span class="label"><small>COMING SOON</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>COMING SOON</small>App Store</span></span>
+</div></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div>© <span data-current-year></span> JAM Daily Tools LLC. Craft of running tournaments.</div>
+  <nav aria-label="Footer navigation">
+    <a data-local-link href="/">Home</a>
+    <a data-local-link href="/privacy">Privacy</a>
+    <a data-local-link href="/terms">Terms</a>
+    <a data-local-link href="/delete-account">Delete account</a>
+    <a href="mailto:support@jamdailytools.com">Support</a>
+  </nav>
+  <div class="site-preferences">
+    <label class="preference-picker"><span>Language</span><select data-language-select aria-label="Language"><option value="en" selected>English</option><option value="es">Español (Latinoamérica)</option><option value="es-ES">Español (España)</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option></select></label>
+  </div>
+</footer>
+</body>
+</html>
