@@ -6,3 +6,11 @@
 /pt/invite/*    /pt/     200
 /fr/invite/*    /fr/     200
 /it/invite/*    /it/     200
+# Player links (RF-35) open each locale's player page; site.js reads the code from the
+# original URL, which the rewrite keeps. Only the unprefixed link is ever shared.
+/player/*       /player       200
+/es/player/*    /es/player    200
+/es-ES/player/* /es-ES/player 200
+/pt/player/*    /pt/player    200
+/fr/player/*    /fr/player    200
+/it/player/*    /it/player    200

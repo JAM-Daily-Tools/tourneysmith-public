@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agrega a un jugador en TourneySmith</title>
+  <meta name="description" content="Alguien compartió su código de jugador de TourneySmith. Abre este enlace en la aplicación para agregarlo a tus jugadores.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Agrega a un jugador en TourneySmith">
+  <meta property="og:description" content="Alguien compartió su código de jugador de TourneySmith. Abre este enlace en la aplicación para agregarlo a tus jugadores.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tourneysmith.com/es/player">
+  <meta property="og:image" content="https://tourneysmith.com/og-image.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site.js" defer></script>
+</head>
+<body data-locale="es" data-page="player">
+<header class="site-header">
+  <a class="brand" data-local-link href="/es/"><img class="brand-mark" src="/brand-mark.png" alt="" width="36" height="36"><span>Tourney<span class="brand-accent">Smith</span></span></a>
+</header>
+<main class="wrap">
+  <section id="player" class="invite-panel" aria-live="polite">
+    <h1>Agrega a un jugador en TourneySmith</h1>
+    <p>Alguien compartió su código de jugador para que lo agregues a tus jugadores.</p>
+    <p class="player-code hidden" data-player-code-row>Código de jugador <span class="player-code-value" data-player-code></span></p>
+    <button id="open-app" class="btn-primary hidden" type="button">Abrir en la aplicación</button>
+    <p class="player-note hidden" data-player-note>La aplicación abre Agregar jugador con el código ya escrito. Solo se agrega cuando tocas Agregar.</p>
+    <div class="invite-fallback"><p>¿Aún no usas TourneySmith? Instala la aplicación y vuelve a abrir este enlace. También puedes escribir el código: abre Jugadores, toca + y elige Por código.</p><div class="stores">
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>App Store</span></span>
+</div></div>
+  </section>
+  <section id="player-invalid" class="invite-panel hidden" aria-live="polite">
+    <h1>No se puede abrir este enlace</h1>
+    <p>Le falta el código de jugador o está incompleto. Pide que lo compartan de nuevo.</p>
+    <div class="invite-fallback"><div class="stores">
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>Google Play</span></span>
+  <span class="store-badge"><span class="label"><small>PRÓXIMAMENTE</small>App Store</span></span>
+</div></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div>© <span data-current-year></span> JAM Daily Tools LLC. El arte de organizar torneos.</div>
+  <nav aria-label="Navegación del pie de página">
+    <a data-local-link href="/es/">Inicio</a>
+    <a data-local-link href="/es/privacy">Privacidad</a>
+    <a data-local-link href="/es/terms">Términos</a>
+    <a data-local-link href="/es/delete-account">Eliminar cuenta</a>
+    <a href="mailto:support@jamdailytools.com">Soporte</a>
+  </nav>
+  <div class="site-preferences">
+    <label class="preference-picker"><span>Idioma</span><select data-language-select aria-label="Idioma"><option value="en">English</option><option value="es" selected>Español (Latinoamérica)</option><option value="es-ES">Español (España)</option><option value="pt-BR">Português (Brasil)</option><option value="fr">Français</option><option value="it">Italiano</option></select></label>
+  </div>
+</footer>
+</body>
+</html>

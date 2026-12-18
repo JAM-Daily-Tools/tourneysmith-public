@@ -21,6 +21,18 @@ export default {
     open: "Abrir no aplicativo",
     fallback: "Ainda não usa o TourneySmith? Instale o aplicativo e abra este convite novamente.",
   },
+  player: {
+    metaTitle: "Adicione um jogador no TourneySmith",
+    metaDescription: "Alguém compartilhou o código de jogador do TourneySmith. Abra este link no aplicativo para adicionar a pessoa aos seus jogadores.",
+    title: "Adicione um jogador no TourneySmith",
+    body: "Alguém compartilhou o código de jogador para você adicionar a pessoa aos seus jogadores.",
+    codeLabel: "Código de jogador",
+    open: "Abrir no aplicativo",
+    note: "O aplicativo abre Adicionar jogador com o código já preenchido. A pessoa só é adicionada quando você toca em Adicionar.",
+    fallback: "Ainda não usa o TourneySmith? Instale o aplicativo e abra este link novamente. Você também pode digitar o código: abra Jogadores, toque em + e escolha Pelo código.",
+    invalidTitle: "Não dá para abrir este link",
+    invalidBody: "O código de jogador está faltando ou incompleto. Peça para compartilharem de novo.",
+  },
   landing: {
     comingSoon: "EM BREVE",
     heading: "Organize todo o torneio em um só lugar.",

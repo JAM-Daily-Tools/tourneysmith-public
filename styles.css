@@ -294,6 +294,17 @@ a.store-badge:hover { transform: translateY(-2px); }
 
 .invite-panel h1 { margin: 0 0 8px; font-size: 1.7rem; }
 .invite-fallback p { margin-bottom: 14px; }
+.invite-panel .player-code { color: var(--ink); font-weight: 600; }
+.player-code-value {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+.invite-panel .player-note { margin: 14px 0 0; font-size: 0.9rem; }
 
 .legal address {
   padding: 14px 16px;

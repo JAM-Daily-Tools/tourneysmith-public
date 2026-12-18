@@ -11,7 +11,7 @@
   };
 
   function shouldAutoLocalize(pageType) {
-    return pageType === "marketing" || pageType === "invite";
+    return pageType === "marketing" || pageType === "invite" || pageType === "player";
   }
 
   function localeFromLanguages(languages) {
@@ -53,8 +53,24 @@
     }
   }
 
+  // RF-35: the app's own rules. One path segment of exactly six code characters, read before
+  // any decoding, so an escaped character or a second segment is a broken link; the query and
+  // fragment are ignored. Kept apart from inviteToken: a player link never claims an invite.
+  var playerCodePattern = /^[23456789BCDFGHJKLMNPQRSTVWXZ]{6}$/i;
+
+  function playerCode(locationValue) {
+    var parsed = new URL(locationValue, "https://tourneysmith.com");
+    var match = stripLocale(parsed.pathname).match(/^\/player(?:\/(.*))?$/);
+    if (!match) return null;
+    var segment = match[1] || "";
+    return playerCodePattern.test(segment)
+      ? {valid: true, code: segment.toUpperCase()}
+      : {valid: false};
+  }
+
   global.TourneySite = {
     inviteToken: inviteToken,
+    playerCode: playerCode,
     localeFromLanguages: localeFromLanguages,
     localizedPageUrl: localizedPageUrl,
     shouldAutoLocalize: shouldAutoLocalize,
@@ -102,6 +118,26 @@
         global.location.replace(localizedPageUrl(currentUrl, preferred));
         return;
       }
+    }
+
+    if (pageType === "player") {
+      var player = playerCode(currentUrl);
+      if (!player || !player.valid) {
+        document.getElementById("player").classList.add("hidden");
+        document.getElementById("player-invalid").classList.remove("hidden");
+        return;
+      }
+      document.querySelector("[data-player-code]").textContent = "#" + player.code;
+      document.querySelector("[data-player-code-row]").classList.remove("hidden");
+      document.querySelector("[data-player-note]").classList.remove("hidden");
+      var openPlayer = document.getElementById("open-app");
+      openPlayer.classList.remove("hidden");
+      // Only on a tap: the app never adds anyone until its own Add, and a page that jumps
+      // away on load leaves someone without the app nowhere to read what happened.
+      openPlayer.addEventListener("click", function () {
+        global.location.href = "tourneysmith://player/" + player.code;
+      });
+      return;
     }
 
     if (pageType === "invite") {

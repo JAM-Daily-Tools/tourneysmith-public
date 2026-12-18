@@ -2,6 +2,15 @@
 
 Review in this order because the first items have the greatest user impact.
 
+## December 18 player link page
+
+All five translated catalogs need native review of the new player page
+(`player` in each content module): its title and description, which also show
+in link previews, the body, the code label, Open in app, the note about Add, the
+install fallback with its in-app steps, and the broken-link title and message.
+The in-app names (Add Player, Add, Players, By code) and the broken-link
+wording must match the app's own catalogs.
+
 ## October 26 player-code and deletion update
 
 All five translated catalogs need native review of every sentence changed on

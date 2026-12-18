@@ -21,6 +21,18 @@ export default {
     open: "Open in app",
     fallback: "New to TourneySmith? Install the app, then open this invitation again.",
   },
+  player: {
+    metaTitle: "Add a player on TourneySmith",
+    metaDescription: "Someone shared their TourneySmith player code. Open this link in the app to add them to your players.",
+    title: "Add a player on TourneySmith",
+    body: "Someone shared their player code so you can add them to your players.",
+    codeLabel: "Player code",
+    open: "Open in app",
+    note: "The app opens Add Player with the code filled in. They’re added only when you tap Add.",
+    fallback: "New to TourneySmith? Install the app, then open this link again. You can also type the code yourself: open Players, tap + and choose By code.",
+    invalidTitle: "Can’t open this link",
+    invalidBody: "Its player code is missing or incomplete. Ask them to share it again.",
+  },
   landing: {
     comingSoon: "COMING SOON",
     heading: "Run the whole tournament from one place.",
