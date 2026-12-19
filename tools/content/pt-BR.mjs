@@ -28,7 +28,7 @@ export default {
     body: "Alguém compartilhou o código de jogador para você adicionar a pessoa aos seus jogadores.",
     codeLabel: "Código de jogador",
     open: "Abrir no aplicativo",
-    note: "O aplicativo abre Adicionar jogador com o código já preenchido. A pessoa só é adicionada quando você toca em Adicionar.",
+    note: "O aplicativo pergunta se você quer adicionar a pessoa. Ela só é adicionada quando você toca em Adicionar.",
     fallback: "Ainda não usa o TourneySmith? Instale o aplicativo e abra este link novamente. Você também pode digitar o código: abra Jogadores, toque em + e escolha Pelo código.",
     invalidTitle: "Não dá para abrir este link",
     invalidBody: "O código de jogador está faltando ou incompleto. Peça para compartilharem de novo.",

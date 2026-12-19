@@ -28,7 +28,7 @@ export default {
     body: "Qualcuno ha condiviso il suo codice giocatore per farsi aggiungere ai tuoi giocatori.",
     codeLabel: "Codice giocatore",
     open: "Apri nell’app",
-    note: "L’app apre Aggiungi giocatore con il codice già inserito. Viene aggiunto solo quando tocchi Aggiungi.",
+    note: "L’app ti chiede se vuoi aggiungerlo. Viene aggiunto solo quando tocchi Aggiungi.",
     fallback: "Non usi ancora TourneySmith? Installa l’app, poi apri di nuovo questo link. Puoi anche inserire il codice tu: apri Giocatori, tocca + e scegli Per codice.",
     invalidTitle: "Impossibile aprire questo link",
     invalidBody: "Il codice giocatore manca o è incompleto. Chiedi di condividerlo di nuovo.",
