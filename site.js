@@ -130,13 +130,15 @@
       document.querySelector("[data-player-code]").textContent = "#" + player.code;
       document.querySelector("[data-player-code-row]").classList.remove("hidden");
       document.querySelector("[data-player-note]").classList.remove("hidden");
+      // Opens on load like invites, so links work where the app's web link isn't verified.
+      // The page stays put without the app, and the app still adds no one until its own Add.
+      function launchPlayer() {
+        global.location.href = "tourneysmith://player/" + player.code;
+      }
       var openPlayer = document.getElementById("open-app");
       openPlayer.classList.remove("hidden");
-      // Only on a tap: the app never adds anyone until its own Add, and a page that jumps
-      // away on load leaves someone without the app nowhere to read what happened.
-      openPlayer.addEventListener("click", function () {
-        global.location.href = "tourneysmith://player/" + player.code;
-      });
+      openPlayer.addEventListener("click", launchPlayer);
+      launchPlayer();
       return;
     }
 

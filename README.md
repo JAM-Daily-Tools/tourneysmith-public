@@ -50,8 +50,8 @@ The app shares `https://tourneysmith.com/player/<code>`, a six-character player
 code, so others can add that person. When the app doesn't open it, `_redirects`
 rewrites `/player/*` and its localized equivalents to that locale's
 `player.html` without changing the visible path. `site.js` reads the code with
-the app's rules, shows it, and opens `tourneysmith://player/<code>` only when the
-visitor taps Open in app. A link without exactly one code says it can't be
+the app's rules, shows it, and opens `tourneysmith://player/<code>` on load, and
+again when the visitor taps Open in app. A link without exactly one code says it can't be
 opened and offers no button. Player pages carry no code in their metadata,
 aren't indexed or listed in the sitemap, and are never stored by caches. The
 player reader is separate from invitations, and a player link never claims one.
@@ -84,7 +84,7 @@ The repository rules prohibit the assistant from running tests. The owner runs:
 node --test test/*.test.mjs
 ```
 
-Expected result: 19 passing tests.
+Expected result: 24 passing tests.
 
 ## Deployment notes
 
