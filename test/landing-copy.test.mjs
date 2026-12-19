@@ -404,16 +404,17 @@ function visitPlayerPage(siteJs, path) {
   return {nodes, navigations, location};
 }
 
-test("a player page shows the code and opens the app only when tapped", async () => {
+test("a player page shows the code, opens the app on load and again when tapped", async () => {
   const siteJs = await read("site.js");
   const page = visitPlayerPage(siteJs, "/player/b7k2qx?ref=sms");
-  assert.equal(page.location.href, "https://tourneysmith.com/player/b7k2qx?ref=sms");
+  assert.equal(page.location.href, "tourneysmith://player/B7K2QX");
   assert.deepEqual(page.navigations, []);
   assert.equal(page.nodes["[data-player-code]"].textContent, "#B7K2QX");
   assert.equal(page.nodes["[data-player-code-row]"].hiddenClass, false);
   assert.equal(page.nodes["open-app"].hiddenClass, false);
   assert.equal(page.nodes["player-invalid"].hiddenClass, true);
 
+  page.location.href = "https://tourneysmith.com/player/b7k2qx?ref=sms";
   page.nodes["open-app"].listeners.click();
   assert.equal(page.location.href, "tourneysmith://player/B7K2QX");
 });
